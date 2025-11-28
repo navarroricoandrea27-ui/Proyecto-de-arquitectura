@@ -1,0 +1,92 @@
+[
+    {
+        "id": "35e94977-d627-49fc-b384-ebf08900d0e0",
+        "filename": "data/binaries\\35e94977-d627-49fc-b384-ebf08900d0e020251127232657.bin",
+        "environment": "prod",
+        "status": "pending",
+        "uploaded_at": "2025-11-27T23:26:57.968994",
+        "signed_path": null,
+        "signature": null,
+        "timestamp": "2025-11-27T23:26:57.970213"
+    },
+    {
+        "id": "35ca1982-7f2b-4aa7-86b0-65d05fc2e29a",
+        "filename": "data/binaries\\35ca1982-7f2b-4aa7-86b0-65d05fc2e29a20251127232745.bin",
+        "environment": "prod",
+        "status": "pending",
+        "uploaded_at": "2025-11-27T23:27:45.725194",
+        "signed_path": null,
+        "signature": null,
+        "timestamp": "2025-11-27T23:27:45.726373"
+    },
+    {
+        "id": "bf083978-cba0-4d82-9b2e-2ce9ebc127d1",
+        "filename": "data/binaries\\bf083978-cba0-4d82-9b2e-2ce9ebc127d120251127232834.bin",
+        "environment": "prod",
+        "status": "pending",
+        "uploaded_at": "2025-11-27T23:28:34.628074",
+        "signed_path": null,
+        "signature": null,
+        "timestamp": "2025-11-27T23:28:34.630432"
+    },
+    {
+        "id": "2dc87622-6d0b-4ea4-9f6d-51bb0c484728",
+        "filename": "data/binaries\\2dc87622-6d0b-4ea4-9f6d-51bb0c48472820251127232924.bin",
+        "environment": "prod",
+        "status": "pending",
+        "uploaded_at": "2025-11-27T23:29:24.663021",
+        "signed_path": null,
+        "signature": null,
+        "timestamp": "2025-11-27T23:29:24.682557"
+    },
+    {
+        "id": "dd453075-2573-4783-9487-58211b88c49e",
+        "filename": "data/binaries\\dd453075-2573-4783-9487-58211b88c49e20251127233430.bin",
+        "environment": "dev",
+        "status": "signed",
+        "uploaded_at": "2025-11-27T23:34:30.869761",
+        "signed_path": "C:\\Users\\AndyN\\OneDrive\\Desktop\\ProyectoFinal_Entrega\\data\\signed\\signed_dd453075-2573-4783-9487-58211b88c49e20251127233430.bin",
+        "signature": "0f472e03f609b24703638334f4f1917be04b3da074d3a081533d1d4ee4e619b8",
+        "timestamp": "2025-11-27T23:34:30.870599"
+    },
+    {
+        "id": "ee056f77-6a3f-4916-a8b2-474de2236da0",
+        "filename": "data/binaries\\ee056f77-6a3f-4916-a8b2-474de2236da020251127233441.bin",
+        "environment": "prod",
+        "status": "pending",
+        "uploaded_at": "2025-11-27T23:34:41.770123",
+        "signed_path": null,
+        "signature": null,
+        "timestamp": "2025-11-27T23:34:41.771122"
+    },
+    {
+        "id": "6637df6d-3805-4918-b686-a102c60eaea8",
+        "filename": "data/binaries\\6637df6d-3805-4918-b686-a102c60eaea820251127233541.bin",
+        "environment": "prod",
+        "status": "pending",
+        "uploaded_at": "2025-11-27T23:35:41.735411",
+        "signed_path": null,
+        "signature": null,
+        "timestamp": "2025-11-27T23:35:41.735755"
+    },
+    {
+        "id": "9e8542ab-7219-4563-9350-c1e4f301694e",
+        "filename": "data/binaries\\9e8542ab-7219-4563-9350-c1e4f301694e20251127233720.bin",
+        "environment": "prod",
+        "status": "signed",
+        "uploaded_at": "2025-11-27T23:37:20.271952",
+        "signed_path": "C:\\Users\\AndyN\\OneDrive\\Desktop\\ProyectoFinal_Entrega\\data\\signed\\signed_9e8542ab-7219-4563-9350-c1e4f301694e20251127233720.bin",
+        "signature": "0f472e03f609b24703638334f4f1917be04b3da074d3a081533d1d4ee4e619b8",
+        "timestamp": "2025-11-27T23:37:20.273028"
+    },
+    {
+        "id": "21d8fc65-6bd6-4579-8a81-d4b3026dc609",
+        "filename": "data/binaries\\21d8fc65-6bd6-4579-8a81-d4b3026dc60920251127233747.bin",
+        "environment": "dev",
+        "status": "signed",
+        "uploaded_at": "2025-11-27T23:37:47.532376",
+        "signed_path": "C:\\Users\\AndyN\\OneDrive\\Desktop\\ProyectoFinal_Entrega\\data\\signed\\signed_21d8fc65-6bd6-4579-8a81-d4b3026dc60920251127233747.bin",
+        "signature": "0f472e03f609b24703638334f4f1917be04b3da074d3a081533d1d4ee4e619b8",
+        "timestamp": "2025-11-27T23:37:47.532969"
+    }
+]

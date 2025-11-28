@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Firma de Binarios</title>
+    <style>
+        /* --- TEMA PASTEL --- */
+        :root {
+            --bg-dark: #f6f7fb;            /* very light lavender */
+            --bg-container: #ffffff;       /* white cards */
+            --border-color: #e6e9f2;       /* soft border */
+            --text-primary: #2e3456;       /* soft dark indigo */
+            --text-secondary: #6b7280;     /* muted gray */
+            --color-accent: #A78BFA;       /* pastel purple */
+            --color-accent-dark: #8B5CF6;  /* darker pastel purple */
+            --color-success: #7DD3FC;      /* pastel cyan for success */
+            --color-warning: #FDE68A;      /* pastel yellow */
+            --color-text-black: #1f2937;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+                Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin: 0;
+            padding: 24px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, var(--bg-dark), #f8fafc);
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        /* --- CONTENEDOR DEL FORMULARIO --- */
+        .upload-wrapper {
+            background: linear-gradient(180deg, #ffffff, #fbfbff);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+
+        label {
+            color: var(--text-secondary);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        input[type="file"] {
+            color: var(--text-primary);
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            background: #fbfbff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: var(--color-accent);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            text-transform: none;
+            letter-spacing: 0.2px;
+            margin-top: 10px;
+            box-shadow: 0 6px 18px rgba(139,92,246,0.12);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139,92,246,0.14);
+            background: var(--color-accent-dark);
+        }
+
+        /* --- TABLA DE RESULTADOS --- */
+        .table-container {
+            width: 100%;
+            max-width: 1000px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: linear-gradient(180deg,#ffffff,#fbfbff);
+            border-radius: 12px;
+            overflow: hidden; 
+            box-shadow: 0 8px 20px rgba(46,52,86,0.06);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: transparent;
+            color: var(--color-accent); 
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            opacity: 0.95;
+        }
+
+        td {
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        a.download-link {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a.download-link:hover { text-decoration: underline; }
+
+        /* --- ETIQUETAS DE ESTADO --- */
+        .status {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .status.signed {
+            background-color: rgba(125,211,252,0.2);
+            color: #0369a1; /* teal-ish */
+            border: 1px solid rgba(125,211,252,0.6);
+        }
+        .status.pending {
+            background-color: rgba(253,230,138,0.2);
+            color: #92400e; /* warm amber */
+            border: 1px solid rgba(253,230,138,0.6);
+        }
+        
+        .environment { font-weight: bold; }
+        .env-prod { color: var(--color-accent); }
+        .env-dev { color: #4da6ff; }
+
+        /* --- POPUP --- */
+        #popup {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            background-color: var(--color-success);
+            color: var(--text-primary);
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(46,52,86,0.08);
+            z-index: 1000;
+            font-weight: 600;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(120%); }
+            to { transform: translateX(0); }
+        }
+
+        small { color: var(--text-secondary); }
+
+    </style>
+</head>
+<body>
+
+    <h1>Sistema de Firma Digital</h1>
+
+    <div class="upload-wrapper">
+        <form id="uploadForm">
+            <div class="form-group">
+                <label for="file">Seleccionar Archivo:</label>
+                <input type="file" id="file" name="file" required>
+                <small id="fileNameDisplay"></small>
+            </div>
+            
+            <div class="form-group">
+                <label for="environment">Entorno de Destino:</label>
+                <select id="environment" name="environment">
+                    <option value="dev">Desarrollo (Firma Automática)</option>
+                    <option value="prod">Producción (Requiere Aprobación)</option>
+                </select>
+            </div>
+            
+            <button type="submit">Subir y Procesar</button>
+        </form>
+    </div>
+
+    <div class="table-container">
+        <table class="file-list-container">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Archivo</th>
+                    <th>Entorno</th>
+                    <th>Estado</th>
+                    <th>Fecha</th>
+                    <th>Acción</th>
+                    <th>Firma (Hash)</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+    </div>
+
+    <div id="popup"></div>
+
+    <script>
+        // filepath: c:\Users\AndyN\OneDrive\Desktop\ProyectoFinal_Entrega\src\app\templates\home.html
+        // Detecta si la página está siendo servida por HTTP (Flask) o abierta como archivo local.
+        const isServedOverHttp = location.protocol.startsWith('http');
+
+        if (!isServedOverHttp) {
+            const banner = document.createElement('div');
+            banner.style = 'position:fixed;top:0;left:0;right:0;padding:10px 12px;background:#ffc107;color:#000;text-align:center;font-weight:600;z-index:2000';
+            banner.innerHTML = "Vista previa local: para usar la funcionalidad (subir, listar, firmar) ejecuta el servidor Flask: <code>python src/app/main.py</code> y abre http://127.0.0.1:8080/";
+            document.body.insertBefore(banner, document.body.firstChild);
+        }
+
+        const fileInput = document.getElementById('file');
+        const fileNameDisplay = document.getElementById('fileNameDisplay');
+        const form = document.getElementById('uploadForm');
+        const popup = document.getElementById('popup');
+        const tableBody = document.querySelector('.file-list-container tbody');
+
+        // --- Cargar historial al iniciar ---
+        document.addEventListener('DOMContentLoaded', loadFiles);
+
+        async function loadFiles() {
+            if (!isServedOverHttp) return; // Evita llamar /files cuando no hay servidor
+            try {
+                const response = await fetch('/files');
+                if (response.ok) {
+                    const files = await response.json();
+                    tableBody.innerHTML = '';
+                    // Mostramos los más recientes primero
+                    files.reverse().forEach(file => addRowToTable(file));
+                }
+            } catch (error) {
+                console.error("Error cargando historial:", error);
+            }
+        }
+
+        function addRowToTable(file) {
+            const newRow = document.createElement('tr');
+            
+            // Formateo visual
+            const shortId = file.id ? file.id.substring(0, 8) + '...' : '???';
+            const shortSig = file.signature ? file.signature.substring(0, 10) + '...' : '—';
+            
+            // Manejo de fecha
+            let dateStr = file.uploaded_at || file.uploaded_date || '—';
+            if(dateStr.includes('T')) dateStr = dateStr.split('T')[0];
+
+            // Link de descarga
+            let actionHtml = '—';
+            if (file.signed_path) {
+                actionHtml = `<a href="#" class="download-link" onclick="alert('Archivo guardado en: ${file.signed_path}')">Ver Ruta</a>`;
+            }
+
+            newRow.innerHTML = `
+                <td style="font-family:monospace; color: var(--text-secondary);">${shortId}</td>
+                <td>${file.filename}</td>
+                <td class="environment env-${file.environment}">${file.environment}</td>
+                <td><span class="status ${file.status}">${file.status}</span></td>
+                <td>${dateStr}</td>
+                <td>${actionHtml}</td>
+                <td style="font-family: monospace; font-size: 0.85em; color: var(--text-secondary);">${shortSig}</td>
+            `;
+            
+            tableBody.appendChild(newRow);
+        }
+
+        // --- Interacción del Formulario ---
+        fileInput.addEventListener('change', () => {
+            const fileName = fileInput.files.length > 0 ? fileInput.files[0].name : '';
+            fileNameDisplay.textContent = fileName ? `Archivo seleccionado: ${fileName}` : '';
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!isServedOverHttp) {
+                alert("No hay servidor disponible. Ejecuta la app Flask (python src/app/main.py) y abre la página via http://127.0.0.1:<puerto>/ para usar subir/firmar.");
+                return;
+            }
+
+            const formData = new FormData(form);
+            const submitBtn = form.querySelector('button');
+            const envSelect = document.getElementById('environment');
+            const isProd = envSelect.value === 'prod';
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Procesando...";
+
+            try {
+                // 1. Subir archivo
+                const uploadResponse = await fetch('/upload', { method: 'POST', body: formData });
+                if (!uploadResponse.ok) throw new Error("Falló la subida");
+                const file = await uploadResponse.json();
+
+                let signed = file; // Por defecto usamos el resultado de la subida
+
+                // 2. Firmar SOLO si NO es Producción (Dev)
+                if (!isProd) {
+                    const signResponse = await fetch('/sign', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ file_id: file.id })
+                    });
+                    if (!signResponse.ok) throw new Error("Falló la firma");
+                    signed = await signResponse.json();
+                }
+
+                // 3. Notificar
+                const isSigned = signed.status === "signed";
+                popup.style.backgroundColor = isSigned ? "var(--color-success)" : "var(--color-warning)";
+                popup.style.color = isSigned ? "white" : "#333";
+                
+                if (isSigned) {
+                     popup.textContent = "¡Éxito! Archivo subido y firmado (Dev).";
+                } else {
+                     // Mensaje para Prod
+                     popup.textContent = file.message || "Archivo subido. Revise su correo para aprobar.";
+                }
+                
+                popup.style.display = 'block';
+                setTimeout(() => popup.style.display = 'none', 4000);
+
+                // Recargar tabla
+                tableBody.innerHTML = '';
+                loadFiles();
+
+                form.reset();
+                fileNameDisplay.textContent = '';
+
+            } catch (error) {
+                console.error(error);
+                popup.style.backgroundColor = "var(--color-accent)";
+                popup.style.color = "white";
+                popup.textContent = "Error: " + error.message;
+                popup.style.display = 'block';
+                setTimeout(() => popup.style.display = 'none', 3000);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "SUBIR Y PROCESAR";
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# 1) (opcional) crear y activar un entorno virtual
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# 2) instalar dependencias mínimas
+pip install flask flask-mail
+# 3) arrancar la app desde la carpeta que contiene main.py
+cd c:\Users\AndyN\OneDrive\Desktop\ProyectoFinal_Entrega\src\app
+python main.py
+# 4) abrir en el navegador (ajusta el puerto si HOME_HOST es distinto)
+#    ejemplo: http://127.0.0.1:5000/
